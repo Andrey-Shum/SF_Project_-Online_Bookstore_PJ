@@ -1,0 +1,21 @@
+{
+  "name": "sf_project_-online_bookstore_pj",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Andrey-Shum/SF_Project_-Online_Bookstore_PJ.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Andrey-Shum/SF_Project_-Online_Bookstore_PJ/issues"
+  },
+  "homepage": "https://github.com/Andrey-Shum/SF_Project_-Online_Bookstore_PJ#readme"
+}
