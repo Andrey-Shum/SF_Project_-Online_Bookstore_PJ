@@ -1,10 +1,13 @@
 {
-  "name": "sf_project_-online_bookstore_pj",
+  "name": "bookshop",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "webpack --mode production",
+    "dev": "webpack serve --mode development",
+    "lint": "eslint src"
   },
   "repository": {
     "type": "git",
@@ -13,9 +16,24 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/Andrey-Shum/SF_Project_-Online_Bookstore_PJ/issues"
   },
-  "homepage": "https://github.com/Andrey-Shum/SF_Project_-Online_Bookstore_PJ#readme"
+  "homepage": "https://github.com/Andrey-Shum/SF_Project_-Online_Bookstore_PJ#readme",
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "css-loader": "^7.1.5",
+    "css-minimizer-webpack-plugin": "^8.0.0",
+    "dotenv-webpack": "^10.0.0",
+    "eslint": "^10.17.0",
+    "html-webpack-plugin": "^5.6.8",
+    "mini-css-extract-plugin": "^2.10.2",
+    "sass": "^1.109.0",
+    "sass-loader": "^17.1.1",
+    "terser-webpack-plugin": "^5.6.1",
+    "webpack": "^5.113.0",
+    "webpack-cli": "^7.3.3",
+    "webpack-dev-server": "^6.4.0"
+  }
 }
