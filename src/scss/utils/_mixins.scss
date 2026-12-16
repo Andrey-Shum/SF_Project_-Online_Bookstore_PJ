@@ -1,0 +1,19 @@
+// ========================================
+// Адаптивность
+// ========================================
+
+@use 'variables';
+
+// Планшеты
+@mixin tablet {
+    @media (max-width: variables.$breakpoint-tablet) {
+        @content;
+    }
+}
+
+// Мобильные устройства
+@mixin mobile {
+    @media (max-width: variables.$breakpoint-mobile) {
+        @content;
+    }
+}

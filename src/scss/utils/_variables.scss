@@ -1,4 +1,34 @@
+// ========================================
+// Цвета
+// ========================================
+
 $color-primary: #1c2a39;
 $color-secondary: #5c6a79;
 $color-background: #ffffff;
 $color-accent: #4c3db2;
+$color-border: #eeeeee;
+
+// ========================================
+// Шрифты
+// ========================================
+
+$font-family-base: Arial, sans-serif;
+
+// ========================================
+// Отступы
+// ========================================
+
+$spacing-xs: 8px;
+$spacing-sm: 16px;
+$spacing-md: 24px;
+$spacing-lg: 32px;
+$spacing-xl: 48px;
+$spacing-xxl: 64px;
+
+// ========================================
+// Адаптивность
+// ========================================
+
+$breakpoint-mobile: 480px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1200px;

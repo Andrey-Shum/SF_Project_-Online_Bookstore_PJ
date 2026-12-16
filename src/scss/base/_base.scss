@@ -1,3 +1,8 @@
+@use '../utils/variables';
+// ========================================
+// Сброс стилей
+// ========================================
+
 * {
     box-sizing: border-box;
 }
@@ -8,10 +13,14 @@ html {
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    color: #1c2a39;
-    background-color: #ffffff;
+    font-family: variables.$font-family-base;
+    color: variables.$color-primary;
+    background-color: variables.$color-background;
 }
+
+// ========================================
+// Общие элементы
+// ========================================
 
 a {
     color: inherit;
@@ -24,30 +33,22 @@ button {
     cursor: pointer;
 }
 
+img {
+    display: block;
+    max-width: 100%;
+}
+
+// ========================================
+// Основная структура
+// ========================================
+
 .app {
     min-height: 100vh;
 }
 
-.header {
-    padding: 30px 8%;
-    background-color: #ffffff;
-    border-bottom: 1px solid #eeeeee;
-}
-
-.header__logo {
-    font-size: 24px;
-    font-weight: 700;
-}
-
-.main {
-    padding: 60px 8%;
-}
-
-.main__title {
-    margin: 0 0 16px;
-    font-size: 32px;
-}
-
-.main__description {
-    color: #5c6a79;
+.container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 variables.$spacing-lg;
 }
