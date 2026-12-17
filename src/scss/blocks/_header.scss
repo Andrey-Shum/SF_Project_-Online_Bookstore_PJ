@@ -1,0 +1,126 @@
+// ========================================
+// Шапка сайта
+// ========================================
+
+@use '../utils/variables' as vars;
+@use '../utils/mixins' as mixins;
+
+// Основной блок
+.header {
+    width: 100%;
+    background-color: vars.$color-background;
+}
+
+// Контейнер шапки
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    max-width: 1440px;
+    min-height: 116px;
+    margin: 0 auto;
+    padding: 20px 8%;
+}
+
+// Логотип
+.header__logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: vars.$color-primary;
+    white-space: nowrap;
+}
+
+// Навигация
+.header__menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.header__link {
+    font-size: 12px;
+    font-weight: 700;
+    color: vars.$color-secondary;
+    text-transform: uppercase;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &--active {
+        color: vars.$color-accent;
+    }
+}
+
+// Кнопки действий
+.header__actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header__action {
+    position: relative;
+    padding: 5px;
+    border: none;
+    background: transparent;
+    color: vars.$color-primary;
+}
+
+.header__icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+}
+
+// Счётчик корзины
+.header__cart-count {
+    position: absolute;
+    right: -5px;
+    bottom: -5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #e74c3c;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+// Счётчик корзины пустой
+.header__cart-count[hidden] {
+    display: none;
+}
+
+// Адаптивность
+@include mixins.tablet {
+    .header__container {
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px 5%;
+    }
+
+    .header__menu {
+        gap: 20px;
+    }
+}
+
+@include mixins.mobile {
+    .header__container {
+        padding: 16px 20px;
+    }
+
+    .header__menu {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .header__actions {
+        gap: 12px;
+    }
+}
