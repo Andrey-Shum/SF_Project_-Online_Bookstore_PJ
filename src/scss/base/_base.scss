@@ -1,4 +1,5 @@
 @use '../utils/variables';
+
 // ========================================
 // Сброс стилей
 // ========================================
@@ -7,33 +8,45 @@
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+// ========================================
+// Основные стили страницы
+// ========================================
 
-body {
+.page {
     margin: 0;
     font-family: variables.$font-family-base;
     color: variables.$color-primary;
     background-color: variables.$color-background;
+    scroll-behavior: smooth;
 }
 
 // ========================================
 // Общие элементы
 // ========================================
 
-a {
+.header__logo,
+.header__link,
+.categories__link,
+.slider__promo {
     color: inherit;
     text-decoration: none;
     cursor: pointer;
 }
 
-button {
+.header__action,
+.cart__close,
+.slider__dot,
+.catalog__button,
+.book-card__button {
     font: inherit;
     cursor: pointer;
 }
 
-img {
+.header__icon,
+.slider__image,
+.slider__promo-image,
+.book-card__cover-image,
+.cart__image {
     display: block;
     max-width: 100%;
 }

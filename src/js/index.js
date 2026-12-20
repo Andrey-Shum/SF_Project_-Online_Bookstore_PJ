@@ -105,6 +105,7 @@ let currentCategory = 'Architecture';
 let currentStartIndex = 0;
 let totalBooks = 0;
 let isLoading = false;
+let pendingCategory = null;
 
 // Загружаем книги выбранной категории
 async function loadBooks(
@@ -190,6 +191,14 @@ async function loadBooks(
         if (loadMoreButton) {
             loadMoreButton.disabled = false;
         }
+
+        // Загружаем последнюю выбранную категорию
+        if (pendingCategory !== null) {
+            const categoryToLoad = pendingCategory;
+            pendingCategory = null;
+
+            loadBooks(categoryToLoad);
+        }
     }
 }
 
@@ -209,6 +218,12 @@ categoryLinks.forEach((link) => {
 
         link.classList.add('categories__link--active');
 
+        if (isLoading) {
+            pendingCategory = currentCategory;
+            return;
+        }
+
+        pendingCategory = null;
         loadBooks(currentCategory);
     });
 });
