@@ -159,11 +159,26 @@
 
 .book-card__rating {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
     margin-bottom: 12px;
     color: #5c6a79;
     font-size: 12px;
+}
+
+.book-card__rating-stars {
+    display: inline-flex;
+    gap: 2px;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.book-card__star--filled {
+    color: #f2c94c;
+}
+
+.book-card__star--empty {
+    color: #d9d9d9;
 }
 
 .book-card__description {
@@ -209,21 +224,48 @@
     margin-top: 32px;
 }
 
-.catalog__button {
-    padding: 14px 40px;
+.book-card__button {
+    padding: 10px 20px;
     border: 1px solid #4c3db2;
-    background-color: #4c3db2;
-    color: #ffffff;
+    border-radius: 0;
+    background-color: #ffffff;
+    color: #4c3db2;
+    font-size: 12px;
     font-weight: 700;
-    transition: opacity 0.2s ease;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
 
     &:hover {
-        opacity: 0.85;
+        background-color: #4c3db2;
+        color: #ffffff;
     }
 
-    &:disabled {
-        cursor: wait;
-        opacity: 0.6;
+    &:focus {
+        outline: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid #4c3db2;
+        outline-offset: 3px;
+    }
+
+    &:active {
+        background-color: #ffffff;
+        color: #4c3db2;
+    }
+}
+
+// Отключаем hover на сенсорных устройствах
+@media (hover: none) and (pointer: coarse) {
+    .book-card__button:hover {
+        background-color: #ffffff;
+        color: #4c3db2;
     }
 }
 
