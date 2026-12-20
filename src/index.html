@@ -1,20 +1,300 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Bookshop — интернет-магазин книг">
-    <title>Bookshop — книжный интернет-магазин</title>
+    <meta name="description" content="Bookshop — online bookstore">
+    <title>Bookshop — Online Bookstore</title>
 </head>
 <body>
     <div class="app">
+
+        <!-- Шапка сайта -->
         <header class="header">
-            <a class="header__logo" href="/">Bookshop</a>
+            <div class="header__container">
+                <a class="header__logo" href="/">Bookshop</a>
+
+                <nav class="header__nav" aria-label="Main navigation">
+                    <ul class="header__menu">
+                        <li class="header__menu-item">
+                            <a class="header__link header__link--active" href="#">Books</a>
+                        </li>
+                        <li class="header__menu-item">
+                            <a class="header__link" href="#">Audiobooks</a>
+                        </li>
+                        <li class="header__menu-item">
+                            <a class="header__link" href="#">Stationery & Gifts</a>
+                        </li>
+                        <li class="header__menu-item">
+                            <a class="header__link" href="#">Blog</a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="header__actions">
+                    <button class="header__action" type="button" aria-label="Account">
+                        <span class="header__icon">Account</span>
+                    </button>
+                    <button class="header__action" type="button" aria-label="Search">
+                        <span class="header__icon">Search</span>
+                    </button>
+                    <button class="header__action header__action--cart"
+                        type="button" aria-label="Shopping cart">
+                        <span class="header__icon">Cart</span>
+                        <span class="header__cart-count">0</span>
+                    </button>
+                </div>
+            </div>
         </header>
 
+        <!-- Основное содержимое -->
         <main class="main">
-            <h1 class="main__title">Bookshop</h1>
-            <p class="main__description">Книжный интернет-магазин</p>
+
+            <!-- Рекламный слайдер -->
+            <section class="slider" aria-label="Special offers">
+                <div class="slider__container">
+
+                    <div class="slider__main">
+                        <div class="slider__content">
+                            <h1 class="slider__subtitle">Black Friday Sale</h1>
+                            <p class="slider__discount">
+                                Up to <span>60%</span>
+                            </p>
+                        </div>
+                        <div class="slider__image">
+                            <!-- Здесь будет изображение баннера -->
+                        </div>
+                    </div>
+
+                    <div class="slider__offers">
+                        <a class="slider__offer slider__offer--purple" href="#">
+                            <span>Change old book on new</span>
+                        </a>
+
+                        <a class="slider__offer slider__offer--pink" href="#">
+                            <span>Top 100 books 2022</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="slider__pagination" aria-label="Slider navigation">
+                    <button class="slider__dot slider__dot--active"
+                        type="button" aria-label="Slide 1"></button>
+                    <button class="slider__dot"
+                        type="button" aria-label="Slide 2"></button>
+                    <button class="slider__dot"
+                        type="button" aria-label="Slide 3"></button>
+                </div>
+            </section>
+
+            <!-- Каталог книг -->
+            <section class="catalog" aria-label="Book catalog">
+
+                <!-- Категории -->
+                <aside class="categories">
+                    <nav class="categories__nav" aria-label="Book categories">
+                        <ul class="categories__list">
+                            <li class="categories__item">
+                                <a class="categories__link categories__link--active" href="#">
+                                    Architecture
+                                </a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Art & Fashion</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Biography</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Business</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Crafts & Hobbies</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Drama</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Fiction</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Food & Drink</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Health & Wellbeing</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">History & Politics</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Humor</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Poetry</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Psychology</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Science</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Technology</a>
+                            </li>
+                            <li class="categories__item">
+                                <a class="categories__link" href="#">Travel & Maps</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <!-- Список книг -->
+                <div class="catalog__content">
+                    <div class="books">
+
+                        <!-- Карточка книги 1 -->
+                        <article class="book-card">
+                            <div class="book-card__cover">
+                                <!-- Обложка книги -->
+                            </div>
+                            <div class="book-card__info">
+                                <p class="book-card__author">Kevin Kwan</p>
+                                <h2 class="book-card__title">Crazy Rich Asians</h2>
+                                <div class="book-card__rating">
+                                    <span>★★★★★</span>
+                                    <span>252 reviews</span>
+                                </div>
+                                <p class="book-card__description">
+                                    The outrageously funny debut novel about
+                                    three super-rich, pedigreed Chinese families
+                                    and the gossip...
+                                </p>
+                                <p class="book-card__price">$4.99</p>
+                                <button class="book-card__button" type="button">
+                                    Buy now
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка книги 2 -->
+                        <article class="book-card">
+                            <div class="book-card__cover"></div>
+                            <div class="book-card__info">
+                                <p class="book-card__author">Margaret Atwood</p>
+                                <h2 class="book-card__title">The Handmaid's Tale</h2>
+                                <div class="book-card__rating">
+                                    <span>★★★★★</span>
+                                    <span>1.1M reviews</span>
+                                </div>
+                                <p class="book-card__description">
+                                    This novel can be interpreted as a double
+                                    narrative, Offred's tale and the handmaids'
+                                    tales...
+                                </p>
+                                <p class="book-card__price">$6.99</p>
+                                <button class="book-card__button" type="button">
+                                    Buy now
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка книги 3 -->
+                        <article class="book-card">
+                            <div class="book-card__cover"></div>
+                            <div class="book-card__info">
+                                <p class="book-card__author">Aldous Huxley</p>
+                                <h2 class="book-card__title">Brave New World</h2>
+                                <div class="book-card__rating">
+                                    <span>★★★★★</span>
+                                    <span>1.3M reviews</span>
+                                </div>
+                                <p class="book-card__description">
+                                    Dystopian novel written in 1931 by English
+                                    author Aldous Huxley, and published in 1932...
+                                </p>
+                                <p class="book-card__price">$12.43</p>
+                                <button class="book-card__button" type="button">
+                                    Buy now
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка книги 4 -->
+                        <article class="book-card">
+                            <div class="book-card__cover"></div>
+                            <div class="book-card__info">
+                                <p class="book-card__author">Tara Westover</p>
+                                <h2 class="book-card__title">Educated</h2>
+                                <div class="book-card__rating">
+                                    <span>★★★★★</span>
+                                    <span>364 reviews</span>
+                                </div>
+                                <p class="book-card__description">
+                                    It is a tale of fierce family loyalty and
+                                    of the grief that comes with severing the
+                                    closest of ties...
+                                </p>
+                                <p class="book-card__price">$12.68</p>
+                                <button class="book-card__button" type="button">
+                                    Buy now
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка книги 5 -->
+                        <article class="book-card">
+                            <div class="book-card__cover"></div>
+                            <div class="book-card__info">
+                                <p class="book-card__author">Marianne Fritz</p>
+                                <h2 class="book-card__title">The Weight of Things</h2>
+                                <div class="book-card__rating">
+                                    <span>★★★★★</span>
+                                    <span>353 reviews</span>
+                                </div>
+                                <p class="book-card__description">
+                                    You discover not an eccentric fluke of
+                                    literary nature but rather a brilliant
+                                    and masterful satire...
+                                </p>
+                                <p class="book-card__price">$18.23</p>
+                                <button class="book-card__button" type="button">
+                                    Buy now
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- Карточка книги 6 -->
+                        <article class="book-card">
+                            <div class="book-card__cover"></div>
+                            <div class="book-card__info">
+                                <p class="book-card__author">Chris Power</p>
+                                <h2 class="book-card__title">Mothers Stories</h2>
+                                <div class="book-card__rating">
+                                    <span>★★★★★</span>
+                                    <span>454 reviews</span>
+                                </div>
+                                <p class="book-card__description">
+                                    The stories in Mothers lay bare the emotional
+                                    and psychic damage of life, love, and
+                                    abandonment...
+                                </p>
+                                <p class="book-card__price">$12.35</p>
+                                <button class="book-card__button" type="button">
+                                    Buy now
+                                </button>
+                            </div>
+                        </article>
+
+                    </div>
+
+                    <!-- Кнопка загрузки -->
+                    <div class="catalog__load-more">
+                        <button class="catalog__button" type="button">
+                            Load more
+                        </button>
+                    </div>
+                </div>
+            </section>
         </main>
     </div>
 </body>
