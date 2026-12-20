@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import HtmlWebpackPlugin from 'html-webpack-plugin';
 import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 import CssMinimizerPlugin from 'css-minimizer-webpack-plugin';
+import CopyWebpackPlugin from 'copy-webpack-plugin';
 import TerserPlugin from 'terser-webpack-plugin';
 import Dotenv from 'dotenv-webpack';
 
@@ -45,6 +46,14 @@ export default {
             path: './.env',
             systemvars: true,
             silent: true,
+        }),
+        new CopyWebpackPlugin({
+            patterns: [
+                {
+                    from: './src/assets/icons',
+                    to: 'assets/icons',
+                },
+            ],
         }),
     ],
 
