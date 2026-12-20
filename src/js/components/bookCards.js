@@ -4,6 +4,8 @@ import {
     removeFromCart,
 } from './cart.js';
 
+const PLACEHOLDER_IMAGE = 'assets/images/books/placeholder.svg';
+
 // Обновляем состояние кнопок карточек
 function updateCartButtons() {
     const cart = getCart();
@@ -34,10 +36,11 @@ function createBookCard(book) {
     const title = info.title || 'Untitled';
 
     const description = info.description
-        ? `${info.description.slice(0, 150)}...`
-        : 'Description is not available.';
+        || 'Description is not available.';
 
-    const image = info.imageLinks?.thumbnail || '';
+    const image = info.imageLinks?.thumbnail
+        ? info.imageLinks.thumbnail.replace('http://', 'https://')
+        : PLACEHOLDER_IMAGE;
 
     const rating = Number(info.averageRating) || 0;
     const filledStars = Math.round(rating);
@@ -49,29 +52,26 @@ function createBookCard(book) {
     const bookPrice = saleInfo.listPrice?.amount ?? null;
     const currencyCode = saleInfo.listPrice?.currencyCode ?? null;
 
-    const price = bookPrice !== null
-        ? `${bookPrice} ${currencyCode}`
-        : 'Out of stock';
-
     const card = document.createElement('article');
     card.classList.add('book-card');
 
     const cover = document.createElement('div');
     cover.classList.add('book-card__cover');
 
-    if (image) {
-        const imageWrapper = document.createElement('div');
-        imageWrapper.classList.add('book-card__image');
+    const imageWrapper = document.createElement('div');
+    imageWrapper.classList.add('book-card__image');
 
-        const img = document.createElement('img');
-        img.src = image.replace('http://', 'https://');
-        img.alt = `Cover of ${title}`;
+    const img = document.createElement('img');
+    img.classList.add('book-card__cover-image');
+    img.src = image;
+    img.alt = `Cover of ${title}`;
 
-        imageWrapper.append(img);
-        cover.append(imageWrapper);
-    } else {
-        cover.textContent = 'Cover unavailable';
-    }
+    img.addEventListener('error', () => {
+        img.src = PLACEHOLDER_IMAGE;
+    });
+
+    imageWrapper.append(img);
+    cover.append(imageWrapper);
 
     const infoBlock = document.createElement('div');
     infoBlock.classList.add('book-card__info');
@@ -84,45 +84,47 @@ function createBookCard(book) {
     titleElement.classList.add('book-card__title');
     titleElement.textContent = title;
 
-    const ratingBlock = document.createElement('div');
-    ratingBlock.classList.add('book-card__rating');
+    // Показываем рейтинг только при наличии данных
+    if (rating > 0) {
+        const ratingBlock = document.createElement('div');
+        ratingBlock.classList.add('book-card__rating');
 
-    const ratingElement = document.createElement('span');
-    ratingElement.classList.add('book-card__rating-stars');
-    ratingElement.setAttribute(
-        'aria-label',
-        rating > 0
-            ? `Rating: ${rating} out of 5`
-            : 'Rating unavailable',
-    );
-
-    for (let i = 0; i < 5; i += 1) {
-        const star = document.createElement('span');
-        star.setAttribute('aria-hidden', 'true');
-
-        star.classList.add(
-            'book-card__star',
-            i < filledStars
-                ? 'book-card__star--filled'
-                : 'book-card__star--empty',
+        const ratingElement = document.createElement('span');
+        ratingElement.classList.add('book-card__rating-stars');
+        ratingElement.setAttribute(
+            'aria-label',
+            `Rating: ${rating} out of 5`,
         );
 
-        star.textContent = '★';
-        ratingElement.append(star);
+        for (let i = 0; i < 5; i += 1) {
+            const star = document.createElement('span');
+            star.setAttribute('aria-hidden', 'true');
+
+            star.classList.add(
+                'book-card__star',
+                i < filledStars
+                    ? 'book-card__star--filled'
+                    : 'book-card__star--empty',
+            );
+
+            star.textContent = '★';
+            ratingElement.append(star);
+        }
+
+        ratingBlock.append(ratingElement);
+
+        if (reviews) {
+            const reviewsElement = document.createElement('span');
+            reviewsElement.textContent = reviews;
+            ratingBlock.append(reviewsElement);
+        }
+
+        infoBlock.append(ratingBlock);
     }
-
-    const reviewsElement = document.createElement('span');
-    reviewsElement.textContent = reviews;
-
-    ratingBlock.append(ratingElement, reviewsElement);
 
     const descriptionElement = document.createElement('p');
     descriptionElement.classList.add('book-card__description');
     descriptionElement.textContent = description;
-
-    const priceElement = document.createElement('p');
-    priceElement.classList.add('book-card__price');
-    priceElement.textContent = price;
 
     const button = document.createElement('button');
     button.classList.add('book-card__button');
@@ -148,7 +150,7 @@ function createBookCard(book) {
                 id: book.id,
                 title,
                 authors,
-                image: image.replace('http://', 'https://'),
+                image,
                 price: bookPrice,
                 currencyCode,
             });
@@ -160,11 +162,19 @@ function createBookCard(book) {
     infoBlock.append(
         authorElement,
         titleElement,
-        ratingBlock,
         descriptionElement,
-        priceElement,
-        button,
     );
+
+    // Показываем цену только при наличии данных
+    if (bookPrice !== null && currencyCode) {
+        const priceElement = document.createElement('p');
+        priceElement.classList.add('book-card__price');
+        priceElement.textContent = `${bookPrice} ${currencyCode}`;
+
+        infoBlock.append(priceElement);
+    }
+
+    infoBlock.append(button);
 
     card.append(cover, infoBlock);
 
@@ -182,16 +192,13 @@ export function renderBooks(books, append = false) {
         return;
     }
 
-    // Очищаем список, если загружаем новую категорию
     if (!append) {
         booksList.innerHTML = '';
     }
 
-    // Добавляем карточки книг
     books.forEach((book) => {
         booksList.append(createBookCard(book));
     });
 
-    // Восстанавливаем состояние кнопок
     updateCartButtons();
 }

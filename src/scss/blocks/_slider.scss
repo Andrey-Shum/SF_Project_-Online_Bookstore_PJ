@@ -34,7 +34,7 @@
     width: 77.78%;
     aspect-ratio: 1120 / 702;
 
-    img {
+    .slider__image {
         display: block;
         width: 100%;
         height: 100%;
@@ -61,7 +61,7 @@
     display: block;
     pointer-events: auto;
 
-    img {
+    .slider__promo-image {
         display: block;
         width: 100%;
         height: auto;

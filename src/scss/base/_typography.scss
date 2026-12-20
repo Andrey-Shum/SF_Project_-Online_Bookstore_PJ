@@ -2,12 +2,9 @@
 // Заголовки
 // ========================================
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+.cart__title,
+.book-card__title,
+.cart__book-title {
     margin-top: 0;
     font-weight: 700;
 }
@@ -16,17 +13,12 @@ h6 {
 // Текст
 // ========================================
 
-p {
+.cart__empty,
+.cart__book-title,
+.cart__authors,
+.cart__price,
+.book-card__author,
+.book-card__description,
+.book-card__price {
     margin-top: 0;
-}
-
-// ========================================
-// Списки
-// ========================================
-
-ul,
-ol {
-    margin: 0;
-    padding: 0;
-    list-style: none;
 }
