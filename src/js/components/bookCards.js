@@ -34,10 +34,15 @@ function createBookCard(book) {
     cover.classList.add('book-card__cover');
 
     if (image) {
+        const imageWrapper = document.createElement('div');
+        imageWrapper.classList.add('book-card__image');
+
         const img = document.createElement('img');
         img.src = image.replace('http://', 'https://');
         img.alt = `Cover of ${title}`;
-        cover.append(img);
+
+        imageWrapper.append(img);
+        cover.append(imageWrapper);
     } else {
         cover.textContent = 'Cover unavailable';
     }
