@@ -24,6 +24,7 @@ export default [
                 URLSearchParams: 'readonly',
                 setInterval: 'readonly',
                 clearInterval: 'readonly',
+                process: 'readonly',
             },
         },
 

@@ -1,4 +1,5 @@
 import '../scss/style.scss';
+import { fetchBooksByCategory } from './api/booksApi.js';
 
 console.log('Bookshop: приложение запущено');
 
@@ -55,3 +56,52 @@ dots.forEach((dot, index) => {
 if (slides.length > 1 && slides.length === dots.length) {
     startAutoSlide();
 }
+
+// ========================================
+// Google Books API и категории
+// ========================================
+
+const categoryLinks = document.querySelectorAll(
+    '.categories__link',
+);
+
+let currentBooks = [];
+
+// Загружаем книги выбранной категории
+async function loadBooks(category) {
+    try {
+        const result = await fetchBooksByCategory(category);
+
+        currentBooks = result.items;
+
+        console.log(
+            `Категория: ${category}. Загружено книг: ${currentBooks.length}`,
+        );
+    } catch (error) {
+        console.error(
+            'Не удалось загрузить книги:',
+            error.message,
+        );
+    }
+}
+
+// Обработка выбора категории
+categoryLinks.forEach((link) => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+
+        // Убираем активный класс у всех категорий
+        categoryLinks.forEach((item) => {
+            item.classList.remove('categories__link--active');
+        });
+
+        // Активируем выбранную категорию
+        link.classList.add('categories__link--active');
+
+        // Загружаем книги выбранной категории
+        loadBooks(link.dataset.category);
+    });
+});
+
+// Загружаем первую категорию при открытии страницы
+loadBooks('Architecture');
