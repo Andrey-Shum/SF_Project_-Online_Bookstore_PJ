@@ -1,3 +1,27 @@
+import {
+    addToCart,
+    getCart,
+    removeFromCart,
+} from './cart.js';
+
+// Обновляем состояние кнопок карточек
+function updateCartButtons() {
+    const cart = getCart();
+    const cartIds = cart.map((book) => book.id);
+
+    const buttons = document.querySelectorAll(
+        '.book-card__button[data-book-id]',
+    );
+
+    buttons.forEach((button) => {
+        const isInCart = cartIds.includes(button.dataset.bookId);
+
+        button.textContent = isInCart
+            ? 'In the cart'
+            : 'Buy now';
+    });
+}
+
 // Создание карточки книги
 function createBookCard(book) {
     const info = book.volumeInfo || {};
@@ -15,17 +39,19 @@ function createBookCard(book) {
 
     const image = info.imageLinks?.thumbnail || '';
 
-    const rating = info.averageRating
-        ? '★'.repeat(Math.round(info.averageRating))
-        : 'No rating';
+    const rating = Number(info.averageRating) || 0;
+    const filledStars = Math.round(rating);
 
     const reviews = info.ratingsCount
         ? `${info.ratingsCount} reviews`
         : '';
 
-    const price = saleInfo.listPrice
-        ? `${saleInfo.listPrice.amount} ${saleInfo.listPrice.currencyCode}`
-        : 'Price unavailable';
+    const bookPrice = saleInfo.listPrice?.amount ?? null;
+    const currencyCode = saleInfo.listPrice?.currencyCode ?? null;
+
+    const price = bookPrice !== null
+        ? `${bookPrice} ${currencyCode}`
+        : 'Out of stock';
 
     const card = document.createElement('article');
     card.classList.add('book-card');
@@ -62,7 +88,28 @@ function createBookCard(book) {
     ratingBlock.classList.add('book-card__rating');
 
     const ratingElement = document.createElement('span');
-    ratingElement.textContent = rating;
+    ratingElement.classList.add('book-card__rating-stars');
+    ratingElement.setAttribute(
+        'aria-label',
+        rating > 0
+            ? `Rating: ${rating} out of 5`
+            : 'Rating unavailable',
+    );
+
+    for (let i = 0; i < 5; i += 1) {
+        const star = document.createElement('span');
+        star.setAttribute('aria-hidden', 'true');
+
+        star.classList.add(
+            'book-card__star',
+            i < filledStars
+                ? 'book-card__star--filled'
+                : 'book-card__star--empty',
+        );
+
+        star.textContent = '★';
+        ratingElement.append(star);
+    }
 
     const reviewsElement = document.createElement('span');
     reviewsElement.textContent = reviews;
@@ -82,6 +129,34 @@ function createBookCard(book) {
     button.type = 'button';
     button.textContent = 'Buy now';
 
+    if (book.id) {
+        button.dataset.bookId = book.id;
+    }
+
+    button.addEventListener('click', () => {
+        if (!book.id) {
+            return;
+        }
+
+        const cart = getCart();
+        const isInCart = cart.some((item) => item.id === book.id);
+
+        if (isInCart) {
+            removeFromCart(book.id);
+        } else {
+            addToCart({
+                id: book.id,
+                title,
+                authors,
+                image: image.replace('http://', 'https://'),
+                price: bookPrice,
+                currencyCode,
+            });
+        }
+
+        document.dispatchEvent(new CustomEvent('cartUpdated'));
+    });
+
     infoBlock.append(
         authorElement,
         titleElement,
@@ -95,6 +170,9 @@ function createBookCard(book) {
 
     return card;
 }
+
+// Синхронизируем кнопки после изменения корзины
+document.addEventListener('cartUpdated', updateCartButtons);
 
 // Отображение списка книг
 export function renderBooks(books, append = false) {
@@ -113,4 +191,7 @@ export function renderBooks(books, append = false) {
     books.forEach((book) => {
         booksList.append(createBookCard(book));
     });
+
+    // Восстанавливаем состояние кнопок
+    updateCartButtons();
 }

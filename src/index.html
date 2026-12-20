@@ -42,15 +42,51 @@
                             alt="" aria-hidden="true">
                     </button>
 
-                    <button class="header__action header__action--cart"
-                        type="button" aria-label="Shopping bag">
-                        <img class="header__icon" src="assets/icons/shop_bag.svg"
-                            alt="" aria-hidden="true">
+                    <button
+                        class="header__action header__action--cart"
+                        type="button"
+                        aria-label="Shopping bag"
+                        aria-controls="shopping-cart"
+                        aria-expanded="false"
+                    >
+                        <img
+                            class="header__icon"
+                            src="assets/icons/shop_bag.svg"
+                            alt=""
+                            aria-hidden="true"
+                        >
                         <span class="header__cart-count" hidden>0</span>
                     </button>
                 </div>
             </div>
         </header>
+
+        <!-- Панель корзины -->
+        <div class="cart-overlay" hidden></div>
+
+        <aside
+            class="cart"
+            id="shopping-cart"
+            aria-label="Shopping cart"
+            aria-hidden="true"
+            inert
+        >
+            <div class="cart__header">
+                <h2 class="cart__title">Shopping cart</h2>
+
+                <button
+                    class="cart__close"
+                    type="button"
+                    aria-label="Close shopping cart"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div class="cart__items">
+                <p class="cart__empty">Your cart is empty.</p>
+            </div>
+        </aside>
 
         <!-- Основное содержимое -->
         <main class="main">

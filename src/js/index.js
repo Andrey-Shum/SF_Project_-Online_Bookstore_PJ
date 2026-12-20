@@ -1,8 +1,36 @@
 import '../scss/style.scss';
 import { fetchBooksByCategory } from './api/booksApi.js';
 import { renderBooks } from './components/bookCards.js';
+import { getCartCount } from './components/cart.js';
+import './components/cartView.js';
 
 console.log('Bookshop: приложение запущено');
+
+// ========================================
+// Счётчик корзины
+// ========================================
+
+const cartCountElement = document.querySelector(
+    '.header__cart-count',
+);
+
+// Обновляем количество книг в корзине
+function updateCartCount() {
+    if (!cartCountElement) {
+        return;
+    }
+
+    const count = getCartCount();
+
+    cartCountElement.textContent = count;
+    cartCountElement.hidden = count === 0;
+}
+
+// Обновляем счётчик после добавления книги
+document.addEventListener('cartUpdated', updateCartCount);
+
+// Первоначальное обновление счётчика
+updateCartCount();
 
 // ========================================
 // Рекламный слайдер
@@ -108,16 +136,35 @@ async function loadBooks(
 
         totalBooks = result.totalItems;
 
+        // Проверяем книги, которые уже отображаются
+        const existingIds = new Set(
+            append ? currentBooks.map((book) => book.id) : [],
+        );
+
+        // Оставляем только новые книги
+        const newBooks = result.items.filter((book) => {
+            if (!book.id) {
+                return true;
+            }
+
+            if (existingIds.has(book.id)) {
+                return false;
+            }
+
+            existingIds.add(book.id);
+            return true;
+        });
+
         if (append) {
             currentBooks = [
                 ...currentBooks,
-                ...result.items,
+                ...newBooks,
             ];
         } else {
-            currentBooks = result.items;
+            currentBooks = newBooks;
         }
 
-        renderBooks(result.items, append);
+        renderBooks(newBooks, append);
 
         currentStartIndex = startIndex + result.items.length;
 

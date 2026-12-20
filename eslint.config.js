@@ -19,6 +19,7 @@ export default [
                 console: 'readonly',
                 window: 'readonly',
                 document: 'readonly',
+                CustomEvent: 'readonly',
                 localStorage: 'readonly',
                 fetch: 'readonly',
                 URLSearchParams: 'readonly',
