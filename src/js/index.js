@@ -1,5 +1,6 @@
 import '../scss/style.scss';
 import { fetchBooksByCategory } from './api/booksApi.js';
+import { renderBooks } from './components/bookCards.js';
 
 console.log('Bookshop: приложение запущено');
 
@@ -65,14 +66,68 @@ const categoryLinks = document.querySelectorAll(
     '.categories__link',
 );
 
+const loadMoreButton = document.querySelector(
+    '.catalog__button',
+);
+
+const BOOKS_PER_PAGE = 6;
+
 let currentBooks = [];
+let currentCategory = 'Architecture';
+let currentStartIndex = 0;
+let totalBooks = 0;
+let isLoading = false;
 
 // Загружаем книги выбранной категории
-async function loadBooks(category) {
-    try {
-        const result = await fetchBooksByCategory(category);
+async function loadBooks(
+    category,
+    startIndex = 0,
+    append = false,
+) {
+    if (isLoading) {
+        return;
+    }
 
-        currentBooks = result.items;
+    isLoading = true;
+
+    if (loadMoreButton) {
+        loadMoreButton.disabled = true;
+    }
+
+    try {
+        const result = await fetchBooksByCategory(
+            category,
+            startIndex,
+            BOOKS_PER_PAGE,
+        );
+
+        // Проверяем, что категория не изменилась
+        if (category !== currentCategory) {
+            return;
+        }
+
+        totalBooks = result.totalItems;
+
+        if (append) {
+            currentBooks = [
+                ...currentBooks,
+                ...result.items,
+            ];
+        } else {
+            currentBooks = result.items;
+        }
+
+        renderBooks(result.items, append);
+
+        currentStartIndex = startIndex + result.items.length;
+
+        // Скрываем кнопку, если больше книг нет
+        if (loadMoreButton) {
+            loadMoreButton.hidden = (
+                result.items.length < BOOKS_PER_PAGE
+                || currentStartIndex >= totalBooks
+            );
+        }
 
         console.log(
             `Категория: ${category}. Загружено книг: ${currentBooks.length}`,
@@ -82,6 +137,12 @@ async function loadBooks(category) {
             'Не удалось загрузить книги:',
             error.message,
         );
+    } finally {
+        isLoading = false;
+
+        if (loadMoreButton) {
+            loadMoreButton.disabled = false;
+        }
     }
 }
 
@@ -90,18 +151,27 @@ categoryLinks.forEach((link) => {
     link.addEventListener('click', (event) => {
         event.preventDefault();
 
-        // Убираем активный класс у всех категорий
+        currentCategory = link.dataset.category;
+        currentStartIndex = 0;
+        currentBooks = [];
+        totalBooks = 0;
+
         categoryLinks.forEach((item) => {
             item.classList.remove('categories__link--active');
         });
 
-        // Активируем выбранную категорию
         link.classList.add('categories__link--active');
 
-        // Загружаем книги выбранной категории
-        loadBooks(link.dataset.category);
+        loadBooks(currentCategory);
     });
 });
 
-// Загружаем первую категорию при открытии страницы
-loadBooks('Architecture');
+// Загрузка следующих шести книг
+if (loadMoreButton) {
+    loadMoreButton.addEventListener('click', () => {
+        loadBooks(currentCategory, currentStartIndex, true);
+    });
+}
+
+// Первоначальная загрузка
+loadBooks(currentCategory);

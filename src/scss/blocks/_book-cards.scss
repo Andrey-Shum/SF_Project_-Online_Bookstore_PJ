@@ -1,0 +1,309 @@
+// ========================================
+// Каталог и карточки книг
+// ========================================
+
+.catalog {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 40px;
+    padding: 40px;
+    background-color: #ffffff;
+}
+
+// Список категорий
+.categories {
+    position: relative;
+    z-index: 0;
+    align-self: start;
+    padding: 24px;
+    background-color: transparent;
+
+    // Серый фон от левого края до части обложек
+    &::before {
+        position: absolute;
+        top: 0;
+        right: -90px;
+        bottom: 0;
+        left: -40px;
+        z-index: -1;
+        background-color: #f5f5f7;
+        content: '';
+    }
+}
+
+.categories__list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.categories__link {
+    position: relative;
+    display: inline-block;
+    padding-left: 14px;
+    color: #5c6a79;
+    font-size: 16px;
+    font-weight: 400;
+    transition: color 0.2s ease;
+
+    &::before {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background-color: #4c3db2;
+        opacity: 0;
+        transform: translateY(-50%);
+        content: '';
+    }
+
+    &:hover {
+        color: #4c3db2;
+    }
+
+    &--active {
+        color: #1c2a39;
+        font-weight: 700;
+
+        &::before {
+            opacity: 1;
+        }
+    }
+}
+
+// Сетка книг
+.books {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+// Карточка книги
+.book-card {
+    position: relative;
+    display: flex;
+    gap: 20px;
+    min-width: 0;
+    padding: 20px;
+    background-color: transparent;
+}
+
+// Обложка
+.book-card__cover {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 40%;
+}
+
+// Обёртка изображения
+.book-card__image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    height: 220px;
+    margin: 0 auto;
+
+    // Тень под обложкой
+    &::after {
+        position: absolute;
+        bottom: -2px;
+        left: 8%;
+        z-index: -1;
+        width: 84%;
+        height: 18px;
+        background-color: rgba(0, 0, 0, 0.30);
+        filter: blur(12px);
+        content: '';
+    }
+
+    img {
+        display: block;
+        width: auto;
+        max-width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+// Информация о книге
+.book-card__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+}
+
+.book-card__author {
+    margin: 0 0 8px;
+    color: #5c6a79;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.book-card__title {
+    margin: 0 0 12px;
+    color: #1c2a39;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.book-card__rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: #5c6a79;
+    font-size: 12px;
+}
+
+.book-card__description {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 12px;
+    color: #5c6a79;
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+}
+
+.book-card__price {
+    margin: auto 0 12px;
+    color: #1c2a39;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.book-card__button {
+    padding: 10px 20px;
+    border: 1px solid #4c3db2;
+    background-color: #ffffff;
+    color: #4c3db2;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+
+    &:hover {
+        background-color: #4c3db2;
+        color: #ffffff;
+    }
+}
+
+// Кнопка загрузки
+.catalog__load-more {
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
+}
+
+.catalog__button {
+    padding: 14px 40px;
+    border: 1px solid #4c3db2;
+    background-color: #4c3db2;
+    color: #ffffff;
+    font-weight: 700;
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.85;
+    }
+
+    &:disabled {
+        cursor: wait;
+        opacity: 0.6;
+    }
+}
+
+// Планшеты
+@media (max-width: 1024px) {
+    .catalog {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .books {
+        grid-template-columns: 1fr;
+    }
+
+    .categories::before {
+        left: -24px;
+    }
+}
+
+// Телефоны
+@media (max-width: 768px) {
+    .catalog {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px 16px;
+    }
+
+    .categories {
+        padding: 16px;
+    }
+
+    .categories__list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+    }
+
+    .categories__link {
+        font-size: 14px;
+    }
+
+    .books {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .book-card {
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .book-card__cover {
+        flex-basis: 35%;
+        min-height: 180px;
+    }
+
+    .book-card__image {
+        height: 180px;
+    }
+
+    .categories::before {
+        right: -16px;
+        left: -16px;
+    }
+}
+
+// Узкие телефоны
+@media (max-width: 480px) {
+    .book-card {
+        flex-direction: column;
+    }
+
+    .book-card__cover {
+        flex-basis: auto;
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .book-card__image {
+        height: 200px;
+    }
+}
