@@ -1,0 +1,163 @@
+// ========================================
+// Рекламный слайдер
+// ========================================
+
+@use '../utils/variables' as vars;
+@use '../utils/mixins' as mixins;
+
+.slider {
+    width: 100%;
+    padding: 20px 0 40px;
+    overflow-x: clip;
+}
+
+// Общий контейнер макета 1440 px
+.slider__container {
+    position: relative;
+    width: 100%;
+    max-width: 1440px;
+    aspect-ratio: 1440 / 818;
+    margin: 0 auto;
+}
+
+// Основной баннер
+.slider__slides {
+    position: absolute;
+    inset: 0;
+}
+
+.slider__slide {
+    position: absolute;
+    display: none;
+    top: 14.18%;
+    left: 11.11%;
+    width: 77.78%;
+    aspect-ratio: 1120 / 702;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    &--active {
+        display: block;
+    }
+}
+
+// Отдельный слой промоблоков
+.slider__promo-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+// Общие стили промоблоков
+.slider__promo {
+    position: absolute;
+    display: block;
+    pointer-events: auto;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    // Promo 1
+    &--first {
+        top: 23.84%;
+        left: 84.51%;
+        width: 10.35%;
+    }
+
+    // Promo 2
+    &--second {
+        top: 58.07%;
+        left: 90.49%;
+        width: 10.97%;
+    }
+}
+
+// Точки переключения
+.slider__pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.slider__dot {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background-color: #efeef6;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+
+    &--active {
+        background-color: vars.$color-accent;
+    }
+}
+
+// Адаптивность для планшетов
+@include mixins.tablet {
+    .slider__container {
+        aspect-ratio: auto;
+    }
+
+    .slider__slides {
+        position: relative;
+        inset: auto;
+    }
+
+    .slider__slide {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+    }
+
+    .slider__promo-layer {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 20px;
+        width: 100%;
+        height: auto;
+        margin-top: 20px;
+        transform: none;
+    }
+
+    .slider__promo {
+        position: static;
+        width: 100px;
+    }
+}
+
+// Адаптивность для телефонов
+@include mixins.mobile {
+    .slider {
+        padding-top: 10px;
+    }
+
+    .slider__promo-layer {
+        gap: 16px;
+        margin-top: 15px;
+    }
+
+    .slider__promo {
+        width: 80px;
+    }
+
+    .slider__pagination {
+        margin-top: 15px;
+    }
+}

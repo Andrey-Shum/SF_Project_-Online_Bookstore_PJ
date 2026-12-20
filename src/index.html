@@ -54,43 +54,85 @@
 
         <!-- Основное содержимое -->
         <main class="main">
-
+            
             <!-- Рекламный слайдер -->
             <section class="slider" aria-label="Special offers">
                 <div class="slider__container">
 
-                    <div class="slider__main">
-                        <div class="slider__content">
-                            <h1 class="slider__subtitle">Black Friday Sale</h1>
-                            <p class="slider__discount">
-                                Up to <span>60%</span>
-                            </p>
+                    <div class="slider__slides">
+
+                        <div class="slider__slide slider__slide--active">
+                            <img
+                                src="assets/images/banners/banner.png"
+                                alt="Black Friday Sale — Up to 60%"
+                            >
                         </div>
-                        <div class="slider__image">
-                            <!-- Здесь будет изображение баннера -->
+
+                        <div class="slider__slide">
+                            <img
+                                src="assets/images/banners/banner1.png"
+                                alt="Top books for entrepreneurs"
+                            >
                         </div>
+
+                        <div class="slider__slide">
+                            <img
+                                src="assets/images/banners/banner2.png"
+                                alt="Our cozy books selection"
+                            >
+                        </div>
+
                     </div>
 
-                    <div class="slider__offers">
-                        <a class="slider__offer slider__offer--purple" href="#">
-                            <span>Change old book on new</span>
+                    <div class="slider__promo-layer" aria-label="Special offers">
+                        <a
+                            class="slider__promo slider__promo--first"
+                            href="#"
+                            aria-label="Change old book on new"
+                        >
+                            <img
+                                src="assets/images/banners/promo-1.svg"
+                                alt="Change old book on new"
+                            >
                         </a>
 
-                        <a class="slider__offer slider__offer--pink" href="#">
-                            <span>Top 100 books 2022</span>
+                        <a
+                            class="slider__promo slider__promo--second"
+                            href="#"
+                            aria-label="Top 100 books 2022"
+                        >
+                            <img
+                                src="assets/images/banners/promo-2.svg"
+                                alt="Top 100 books 2022"
+                            >
                         </a>
                     </div>
+
                 </div>
 
                 <div class="slider__pagination" aria-label="Slider navigation">
-                    <button class="slider__dot slider__dot--active"
-                        type="button" aria-label="Slide 1"></button>
-                    <button class="slider__dot"
-                        type="button" aria-label="Slide 2"></button>
-                    <button class="slider__dot"
-                        type="button" aria-label="Slide 3"></button>
+                    <button
+                        class="slider__dot slider__dot--active"
+                        type="button"
+                        aria-label="Slide 1"
+                        aria-current="true"
+                    ></button>
+
+                    <button
+                        class="slider__dot"
+                        type="button"
+                        aria-label="Slide 2"
+                    ></button>
+
+                    <button
+                        class="slider__dot"
+                        type="button"
+                        aria-label="Slide 3"
+                    ></button>
                 </div>
             </section>
+
+
 
             <!-- Каталог книг -->
             <section class="catalog" aria-label="Book catalog">

@@ -7,6 +7,8 @@
 
 // Основной блок
 .header {
+    position: relative;
+    z-index: 10;
     width: 100%;
     background-color: vars.$color-background;
 }
@@ -19,13 +21,14 @@
 
     width: 100%;
     max-width: 1440px;
-    min-height: 116px;
+    height: 116px;
     margin: 0 auto;
-    padding: 20px 8%;
+    padding: 0 80px;
 }
 
 // Логотип
 .header__logo {
+    flex-shrink: 0;
     font-size: 24px;
     font-weight: 700;
     color: vars.$color-primary;
@@ -33,10 +36,18 @@
 }
 
 // Навигация
+.header__nav {
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .header__menu {
     display: flex;
     align-items: center;
     gap: 35px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .header__link {
@@ -44,6 +55,7 @@
     font-weight: 700;
     color: vars.$color-secondary;
     text-transform: uppercase;
+    white-space: nowrap;
     transition: color 0.2s ease;
 
     &:hover,
@@ -55,6 +67,7 @@
 // Кнопки действий
 .header__actions {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: 25px;
 }
@@ -92,31 +105,48 @@
     font-weight: 700;
 }
 
-// Счётчик корзины пустой
+// Скрытый счётчик
 .header__cart-count[hidden] {
     display: none;
 }
 
-// Адаптивность
+// Адаптивность для планшетов
 @include mixins.tablet {
     .header__container {
+        height: auto;
+        min-height: 100px;
         flex-wrap: wrap;
         gap: 20px;
         padding: 20px 5%;
     }
 
+    .header__nav {
+        order: 3;
+        width: 100%;
+        margin: 0;
+    }
+
     .header__menu {
+        justify-content: center;
+        flex-wrap: wrap;
         gap: 20px;
     }
 }
 
+// Адаптивность для телефонов
 @include mixins.mobile {
     .header__container {
+        min-height: 80px;
+        gap: 15px;
         padding: 16px 20px;
     }
 
+    .header__logo {
+        font-size: 21px;
+    }
+
     .header__menu {
-        flex-wrap: wrap;
+        justify-content: flex-start;
         gap: 15px;
     }
 

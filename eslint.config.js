@@ -22,6 +22,8 @@ export default [
                 localStorage: 'readonly',
                 fetch: 'readonly',
                 URLSearchParams: 'readonly',
+                setInterval: 'readonly',
+                clearInterval: 'readonly',
             },
         },
 
